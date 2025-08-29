@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ view.object|default_if_none:'New Post' }} | Blog{% endblock %}
+{% block content %}
+<h2 class="mb-3">{% if view.object %}Edit Post{% else %}Create Post{% endif %}</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="{% url 'blog:post-list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
